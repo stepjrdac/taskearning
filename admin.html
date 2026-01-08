@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{font-family:Arial}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ccc;padding:5px}
+</style>
+</head>
+<body>
+
+<h2>Admin Panel</h2>
+<table>
+<tr><th>User</th><th>Amount</th><th>Status</th></tr>
+<tbody id="w"></tbody>
+</table>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyA9LAKwbuUG0yZeVtdKXdG25fUllOQ5-c0",
+  authDomain: "taskearnng.firebaseapp.com",
+  projectId: "taskearnng",
+  storageBucket: "taskearnng.firebasestorage.app",
+  messagingSenderId: "383740866268",
+  appId: "1:383740866268:web:460fd9c667ab2fb0f20e19"
+});
+
+const ADMIN="adedayostephen060@gmail.com";
+firebase.auth().onAuthStateChanged(u=>{
+  if(!u||u.email!==ADMIN) location="index.html";
+  firebase.firestore().collection("withdrawals")
+  .onSnapshot(s=>{
+    w.innerHTML="";
+    s.forEach(d=>{
+      w.innerHTML+=`<tr><td>${d.data().userId}</td><td>${d.data().amount}</td><td>${d.data().status}</td></tr>`;
+    });
+  });
+});
+</script>
+</body>
+</html>

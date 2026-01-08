@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TaskEarnNG – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; background:#f4f6f8; }
+    .box { max-width:400px; margin:60px auto; background:#fff; padding:20px; border-radius:8px; }
+    input, button { width:100%; padding:10px; margin-top:10px; }
+    button { background:#16a34a; color:white; border:none; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Login / Sign Up</h2>
+  <input id="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <input id="ref" placeholder="Referral Code (optional)">
+  <button onclick="register()">Sign Up</button>
+  <button onclick="login()">Login</button>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyA9LAKwbuUG0yZeVtdKXdG25fUllOQ5-c0",
+  authDomain: "taskearnng.firebaseapp.com",
+  projectId: "taskearnng",
+  storageBucket: "taskearnng.firebasestorage.app",
+  messagingSenderId: "383740866268",
+  appId: "1:383740866268:web:460fd9c667ab2fb0f20e19"
+};
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+function register(){
+  auth.createUserWithEmailAndPassword(email.value, password.value)
+  .then(res=>{
+    db.collection("users").doc(res.user.uid).set({
+      balance: 0,
+      referrals: 0,
+      refCode: res.user.uid.substring(0,6)
+    });
+    window.location="dashboard.html";
+  }).catch(e=>alert(e.message));
+}
+
+function login(){
+  auth.signInWithEmailAndPassword(email.value, password.value)
+  .then(()=>window.location="dashboard.html")
+  .catch(e=>alert(e.message));
+}
+</script>
+</body>
+</html>
